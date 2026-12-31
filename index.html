@@ -15,15 +15,21 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="board-frame">
+    <div class="board">
+      <div class="ghost-notes" aria-hidden="true">
+        <span>∇ L(θ)</span>
+        <span>P(y|x)</span>
+        <span>O(n log n)</span>
+      </div>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top">
         <span class="brand-name">Jason Q. Qin</span>
         <span class="brand-meta">Columbia · Computer Science</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span>
-      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"></button>
       <nav class="site-nav" id="site-nav">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
@@ -39,27 +45,27 @@
     <section class="hero" id="top">
       <div class="section-inner hero-grid">
         <div>
-          <p class="kicker">New York, NY · Class of 2027</p>
-          <h1>Jason Q. Qin</h1>
-          <p class="hero-role">Machine learning systems, research, and software.</p>
-          <p class="hero-copy">
+          <p class="kicker" data-chalk-draw="kicker">New York, NY · Class of 2027</p>
+          <h1 data-chalk-write="name">Jason Q. Qin</h1>
+          <p class="hero-role" data-chalk-draw="role">Machine learning systems, research, and software.</p>
+          <p class="hero-copy" data-chalk-draw="copy">
             I study Computer Science at Columbia University, with minors in Statistics and Economics.
             My work sits between production ML systems and research: large-scale telemetry, federated learning,
             privacy, and the software that makes those models usable.
           </p>
-          <ul class="meta-row">
+          <ul class="meta-row" data-chalk-draw="hero">
             <li>GPA 3.96 / 4.0</li>
             <li>Egleston Scholar</li>
             <li>Dean’s List</li>
           </ul>
-          <div class="hero-actions">
+          <div class="hero-actions" data-chalk-draw="hero">
             <a class="btn btn-solid" href="assets/Jason_Qin_CV.pdf">Download CV</a>
             <a class="btn" href="mailto:jq2394@columbia.edu">Email</a>
             <a class="btn" href="https://github.com/jaysonedu" target="_blank" rel="noreferrer">GitHub</a>
             <a class="btn" href="https://www.linkedin.com/in/jasonqinedu/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </div>
-        <figure class="portrait-frame">
+        <figure class="portrait-frame" data-chalk-draw="hero">
           <img src="assets/portrait.jpg" alt="Portrait of Jason Q. Qin">
           <figcaption class="portrait-caption">Jason Q. Qin</figcaption>
         </figure>
@@ -69,7 +75,7 @@
     <section class="section" id="about">
       <div class="section-inner">
         <div class="section-head">
-          <h2>About</h2>
+          <h2 data-chalk-write="heading">About</h2>
           <span class="section-index">01</span>
         </div>
         <div class="two-col">
@@ -103,7 +109,7 @@
     <section class="section" id="experience">
       <div class="section-inner">
         <div class="section-head">
-          <h2>Experience</h2>
+          <h2 data-chalk-write="heading">Experience</h2>
           <span class="section-index">02</span>
         </div>
         <ol class="timeline">
@@ -191,7 +197,7 @@
     <section class="section" id="research">
       <div class="section-inner">
         <div class="section-head">
-          <h2>Research</h2>
+          <h2 data-chalk-write="heading">Research</h2>
           <span class="section-index">03</span>
         </div>
         <ol class="pub-list">
@@ -222,7 +228,7 @@
     <section class="section" id="projects">
       <div class="section-inner">
         <div class="section-head">
-          <h2>Projects</h2>
+          <h2 data-chalk-write="heading">Projects</h2>
           <span class="section-index">04</span>
         </div>
         <div class="project-grid">
@@ -338,7 +344,7 @@
     <section class="section" id="skills">
       <div class="section-inner">
         <div class="section-head">
-          <h2>Skills</h2>
+          <h2 data-chalk-write="heading">Skills</h2>
           <span class="section-index">05</span>
         </div>
         <div class="skill-grid">
@@ -403,7 +409,7 @@
     <section class="section" id="honors">
       <div class="section-inner">
         <div class="section-head">
-          <h2>Honors and leadership</h2>
+          <h2 data-chalk-write="heading">Honors and leadership</h2>
           <span class="section-index">06</span>
         </div>
         <div class="two-col">
@@ -431,7 +437,7 @@
     <section class="section" id="contact">
       <div class="section-inner">
         <div class="section-head">
-          <h2>Contact</h2>
+          <h2 data-chalk-write="heading">Contact</h2>
           <span class="section-index">07</span>
         </div>
         <div class="contact-panel">
@@ -444,7 +450,7 @@
             <li><a href="mailto:jq2394@columbia.edu">jq2394@columbia.edu</a></li>
           </ul>
           <div class="contact-actions">
-            <a class="btn btn-solid" href="mailto:jq2394@columbia.edu">Write to me</a>
+            <a class="btn" href="mailto:jq2394@columbia.edu">Write to me</a>
             <a class="btn" href="assets/Jason_Qin_CV.pdf">CV PDF</a>
             <a class="btn" href="https://github.com/jaysonedu" target="_blank" rel="noreferrer">GitHub</a>
             <a class="btn" href="https://www.linkedin.com/in/jasonqinedu/" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -457,9 +463,17 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span>Jason Q. Qin</span>
-      <span>Portfolio · <span id="year"></span></span>
+      <span>chalk notes · <span id="year"></span></span>
     </div>
   </footer>
+
+      <div class="chalk-tray" aria-hidden="true">
+        <span class="chalk-stick"></span>
+        <span class="chalk-stick short"></span>
+        <span class="eraser"></span>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
