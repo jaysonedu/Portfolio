@@ -219,6 +219,152 @@ li::marker {
   margin-top: 1.4rem;
 }
 
+.pencil {
+  position: fixed;
+  z-index: 20;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-2px, -14px) rotate(38deg);
+  transition: opacity 0.12s ease;
+}
+
+.pencil.is-on {
+  opacity: 1;
+}
+
+.pencil::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0;
+  width: 4px;
+  height: 14px;
+  background: linear-gradient(#d8c39a, #b08958);
+  border-radius: 1px;
+}
+
+.pencil::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 13px;
+  border-width: 6px 2px 0;
+  border-style: solid;
+  border-color: #3d3a34 transparent transparent;
+}
+
+html.scribble-ready h1:not([data-scribble-ready]),
+html.scribble-ready h2:not([data-scribble-ready]),
+html.scribble-ready .page > p:not([data-scribble-ready]),
+html.scribble-ready li:not([data-scribble-ready]),
+html.scribble-ready figcaption:not([data-scribble-ready]) {
+  color: transparent;
+}
+
+html.scribble-ready h1:not([data-scribble-ready]) a,
+html.scribble-ready .page > p:not([data-scribble-ready]) a,
+html.scribble-ready li:not([data-scribble-ready]) a {
+  color: transparent;
+}
+
+html.scribble-ready .scribble-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+html.scribble-ready .scribble-line:not(.is-drawn) {
+  clip-path: inset(0 100% 0 0);
+}
+
+html.scribble-ready li:not(.is-drawn)::marker {
+  color: transparent;
+}
+
+html.scribble-ready .scribble-line.is-drawing {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+html.scribble-ready .postit:not(.is-drawn) {
+  opacity: 0;
+  transform: rotate(-2.4deg) translateY(-10px);
+}
+
+html.scribble-ready .postit.is-drawing {
+  animation: postit-drop 0.55s ease forwards;
+}
+
+html.scribble-ready .postit:not(.is-drawn) img {
+  clip-path: inset(0 0 100% 0);
+}
+
+html.scribble-ready .postit.is-drawing img {
+  animation: photo-sketch 0.7s ease 0.2s forwards;
+}
+
+html.scribble-ready .mark:not(.is-drawn) {
+  opacity: 0;
+}
+
+html.scribble-ready .mark.is-drawing {
+  animation: mark-in 0.55s ease forwards;
+}
+
+html.scribble-ready h2:not(.is-drawn)::after {
+  transform: rotate(-0.6deg) scaleX(0);
+  transform-origin: left center;
+}
+
+html.scribble-ready h2.is-drawn::after {
+  animation: underline-draw 0.35s ease forwards;
+}
+
+@keyframes postit-drop {
+  to {
+    opacity: 1;
+    transform: rotate(-2.4deg) translateY(0);
+  }
+}
+
+@keyframes photo-sketch {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mark-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes underline-draw {
+  from {
+    transform: rotate(-0.6deg) scaleX(0);
+  }
+  to {
+    transform: rotate(-0.6deg) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scribble-ready .scribble-line:not(.is-drawn),
+  html.scribble-ready .postit:not(.is-drawn),
+  html.scribble-ready .postit:not(.is-drawn) img,
+  html.scribble-ready .mark:not(.is-drawn) {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .pencil {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 40px 20px 72px;

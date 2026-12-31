@@ -2,7 +2,7 @@
 
 Personal site for Jason Q. Qin.
 
-The site is a single cream graph-paper page. The portrait sits on a post-it note, and the rest of the page is handwritten in pencil.
+The site is a single cream graph-paper page. The portrait sits on a post-it note, and the rest of the page is handwritten in pencil. On load and scroll, the writing scribbles in.
 
 ## Local preview
 
@@ -26,5 +26,6 @@ See [docs/cloudflare.md](docs/cloudflare.md) for DNS notes.
 index.html          Home page
 404.html            Not-found page
 styles.css          Graph-paper and post-it styles
+script.js           Scribble-in drawing on load and scroll
 assets/             Portrait and CV PDF
 ```
