@@ -2,15 +2,15 @@
 
 Personal site for Jason Q. Qin.
 
-The site is a single static page: white background, black text, and a short list of work, research, and contact links.
+The site is a single page with a cream chalkboard background, a short bio, and lists of work, research, and contact links.
 
 ## Local preview
 
 ```powershell
-python -m http.server 8080
+python -m http.server 8765
 ```
 
-Then open [http://127.0.0.1:8080](http://127.0.0.1:8080).
+Then open [http://127.0.0.1:8765](http://127.0.0.1:8765).
 
 ## Deploy on Cloudflare Pages
 
@@ -25,6 +25,6 @@ See [docs/cloudflare.md](docs/cloudflare.md) for DNS notes.
 ```
 index.html          Home page
 404.html            Not-found page
-styles.css          Simple page styles
+styles.css          Cream chalkboard page styles
 assets/             Portrait and CV PDF
 ```
