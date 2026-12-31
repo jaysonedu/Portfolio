@@ -2,7 +2,7 @@
 
 Personal site for Jason Q. Qin.
 
-The site is a single page with a cream chalkboard background, a short bio, and lists of work, research, and contact links.
+The site is a single chalkboard page. The portrait sits on a post-it note, and the rest of the page is written in chalk.
 
 ## Local preview
 
@@ -25,6 +25,6 @@ See [docs/cloudflare.md](docs/cloudflare.md) for DNS notes.
 ```
 index.html          Home page
 404.html            Not-found page
-styles.css          Cream chalkboard page styles
+styles.css          Chalkboard and post-it styles
 assets/             Portrait and CV PDF
 ```
