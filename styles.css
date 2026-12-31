@@ -1,70 +1,102 @@
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap");
 
 :root {
-  --board: #1c332c;
-  --board-deep: #14261f;
-  --chalk: #f2eee3;
-  --chalk-soft: #d9d2c2;
-  --chalk-mute: #b7c0b4;
-  --link: #f3e2a0;
+  --paper: #f3ead6;
+  --grid: rgba(126, 148, 168, 0.28);
+  --grid-major: rgba(96, 122, 146, 0.42);
+  --pencil: #3d3a34;
+  --pencil-soft: #524e46;
+  --pencil-faint: rgba(70, 66, 58, 0.28);
+  --link: #3d5a78;
   --postit: #f3e27a;
   --postit-edge: #e2cc55;
-  --ink: #2c2a24;
   --hand: "Patrick Hand", "Segoe Print", cursive;
   --title: "Caveat", "Patrick Hand", cursive;
 }
 
 html {
-  background: #0f1412;
+  background: #e7dcc6;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--chalk);
+  color: var(--pencil);
   font-family: var(--hand);
   font-size: 1.28rem;
   line-height: 1.45;
-  background-color: var(--board);
+  background-color: var(--paper);
   background-image:
-    radial-gradient(ellipse at 16% 10%, rgba(255, 255, 255, 0.06), transparent 34%),
-    radial-gradient(ellipse at 84% 82%, rgba(0, 0, 0, 0.32), transparent 46%),
-    radial-gradient(rgba(242, 238, 227, 0.045) 0.7px, transparent 0.8px),
-    radial-gradient(rgba(0, 0, 0, 0.16) 0.8px, transparent 0.9px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 18%, rgba(0, 0, 0, 0.12));
-  background-size: auto, auto, 3px 3px, 5px 5px, auto;
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    radial-gradient(rgba(90, 78, 58, 0.05) 0.7px, transparent 0.8px);
+  background-size: 18px 18px, 18px 18px, 90px 90px, 90px 90px, 4px 4px;
 }
 
-.board {
+.page {
   position: relative;
   max-width: 620px;
   margin: 0 auto;
   padding: 72px 28px 120px;
 }
 
-.board::before,
-.board::after {
+.marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mark {
+  position: absolute;
+  color: var(--pencil-faint);
+  font-family: var(--title);
+  line-height: 1;
+}
+
+.mark-eq {
+  top: 118px;
+  right: 4%;
+  font-size: 1.7rem;
+  transform: rotate(8deg);
+}
+
+.mark-circle {
+  top: 268px;
+  right: 7%;
+  width: 54px;
+  height: 38px;
+  border: 1.5px solid var(--pencil-faint);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+
+.mark-arrow {
+  top: 430px;
+  left: 3%;
+  width: 46px;
+  height: 18px;
+  border-bottom: 1.5px solid var(--pencil-faint);
+  transform: rotate(-18deg);
+}
+
+.mark-arrow::after {
   content: "";
   position: absolute;
-  pointer-events: none;
-  border-radius: 50%;
-  filter: blur(18px);
+  right: -1px;
+  bottom: -5px;
+  border-width: 5px 0 5px 9px;
+  border-style: solid;
+  border-color: transparent transparent transparent var(--pencil-faint);
 }
 
-.board::before {
-  width: 180px;
-  height: 70px;
-  top: 210px;
-  right: 8%;
-  background: rgba(242, 238, 227, 0.05);
-}
-
-.board::after {
-  width: 220px;
-  height: 80px;
-  bottom: 18%;
-  left: 6%;
-  background: rgba(242, 238, 227, 0.035);
+.mark-note {
+  bottom: 160px;
+  right: 5%;
+  font-size: 1.35rem;
+  transform: rotate(-7deg);
 }
 
 .postit {
@@ -75,10 +107,10 @@ body {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 28%),
     var(--postit);
-  color: var(--ink);
+  color: var(--pencil);
   box-shadow:
-    0 10px 18px rgba(0, 0, 0, 0.28),
-    0 1px 0 rgba(255, 255, 255, 0.35) inset;
+    0 8px 16px rgba(70, 58, 36, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.4) inset;
   transform: rotate(-2.4deg);
 }
 
@@ -90,7 +122,6 @@ body {
   border-width: 0 0 18px 18px;
   border-style: solid;
   border-color: transparent transparent var(--postit-edge) transparent;
-  filter: drop-shadow(-1px -1px 1px rgba(0, 0, 0, 0.12));
 }
 
 .tape {
@@ -100,8 +131,8 @@ body {
   width: 82px;
   height: 22px;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.24));
+  box-shadow: 0 1px 2px rgba(70, 58, 36, 0.12);
   transform: translateX(-50%) rotate(3deg);
 }
 
@@ -127,8 +158,7 @@ h2 {
   font-family: var(--title);
   font-weight: 600;
   line-height: 1.15;
-  color: var(--chalk);
-  text-shadow: 0 0 1px rgba(242, 238, 227, 0.35);
+  color: var(--pencil);
 }
 
 h1 {
@@ -137,14 +167,26 @@ h1 {
 }
 
 h2 {
+  position: relative;
+  display: inline-block;
   font-size: 2rem;
   margin: 1.8rem 0 0.45rem;
 }
 
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -6px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--pencil-faint);
+  transform: rotate(-0.6deg);
+}
+
 p,
 li {
-  color: var(--chalk-soft);
-  text-shadow: 0 0 0.6px rgba(242, 238, 227, 0.28);
+  color: var(--pencil-soft);
 }
 
 p {
@@ -157,7 +199,7 @@ a {
 }
 
 a:hover {
-  color: #fff4c4;
+  color: #2a4158;
 }
 
 ul {
@@ -170,7 +212,7 @@ li {
 }
 
 li::marker {
-  color: var(--chalk-mute);
+  color: var(--pencil);
 }
 
 .not-found {
@@ -178,7 +220,7 @@ li::marker {
 }
 
 @media (max-width: 640px) {
-  .board {
+  .page {
     padding: 40px 20px 72px;
   }
 
@@ -193,5 +235,12 @@ li::marker {
 
   h1 {
     font-size: 2.15rem;
+  }
+
+  .mark-eq,
+  .mark-circle,
+  .mark-arrow,
+  .mark-note {
+    display: none;
   }
 }

@@ -2,15 +2,15 @@
 
 Personal site for Jason Q. Qin.
 
-The site is a single chalkboard page. The portrait sits on a post-it note, and the rest of the page is written in chalk.
+The site is a single cream graph-paper page. The portrait sits on a post-it note, and the rest of the page is handwritten in pencil.
 
 ## Local preview
 
 ```powershell
-python -m http.server 8765
+python -m http.server 8780
 ```
 
-Then open [http://127.0.0.1:8765](http://127.0.0.1:8765).
+Then open [http://127.0.0.1:8780](http://127.0.0.1:8780).
 
 ## Deploy on Cloudflare Pages
 
@@ -25,6 +25,6 @@ See [docs/cloudflare.md](docs/cloudflare.md) for DNS notes.
 ```
 index.html          Home page
 404.html            Not-found page
-styles.css          Chalkboard and post-it styles
+styles.css          Graph-paper and post-it styles
 assets/             Portrait and CV PDF
 ```
