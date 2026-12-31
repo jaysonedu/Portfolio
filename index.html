@@ -1,165 +1,466 @@
 <!DOCTYPE html>
 <html lang="en">
- 
 <head>
-    <link rel="icon" href="static/images/crane.png" type="image/icon type">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J.Qin</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="static/css/home.css" rel="stylesheet">
-    <script src="static/js/home.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jason Q. Qin · Computer Science, Columbia University</title>
+  <meta name="description" content="Jason Q. Qin is a Computer Science student at Columbia University working on machine learning systems, research, and software.">
+  <meta name="author" content="Jason Q. Qin">
+  <meta property="og:title" content="Jason Q. Qin">
+  <meta property="og:description" content="Machine learning systems, research, and software. Columbia University Computer Science.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <header class="header">
-        <a href="index.html" class="logo">j.qin
-        </a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-        <div class="bx bx-menu" id="menu-icon"></div>
-
-        <nav class="navbar">
-            <a href="index.html" class="active">Home</a>
-            <a href="resume.html">Resume</a>
-            <a href="experience.html">Experience</a>
-            <a href="projects.html">Projects</a>
-
-            <!-- Light/dark toggle button -->
-            <button id="theme-toggle" onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle theme">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              width="1em"
-              height="1em"
-              class="theme-toggle__dark-side"
-              fill="currentColor"
-              viewBox="0 0 32 32"
-            >
-              <path d="M16 .5C7.4.5.5 7.4.5 16S7.4 31.5 16 31.5 31.5 24.6 31.5 16 24.6.5 16 .5zm0 28.1V3.4C23 3.4 28.6 9 28.6 16S23 28.6 16 28.6z" />
-            </svg>
-            </button>
-        </nav>
-    </header>
-
-<section class="home" id="home">
-    <div class="home-content">
-        <h1>Hi, I'm <span>Jason Qin</span></h1>
-        <div class="text-animate">
-            <h3 id="text">Hover here!</h3>
-        </div>
-        <p>I am a student and <a href="https://www.engineering.columbia.edu/egleston-scholars/jason-qin" target="_blank" class = 'link'>Egleston Scholar</a> at Columbia University studying Computer Science with minors in Statistics and Economics.
-            <br><br>Thank you for visiting my page!
-        </p>
-        <div class="btn-box">
-            <a href="resume.html" class="btn">Resume</a>
-        </div>
-
-        <div class="home-sci">
-            <a href="https://www.linkedin.com/in/jasonqinedu/" target="_blank"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://github.com/jaysonedu" target="_blank"><i class='bx bxl-github'></i></a>
-            <a href="mailto:jasonqinedu@gmail.com?subject=[Website]" target="_blank"><i class='bx bx-envelope'></i></a>
-
-        </div>
-<!--
-        <div class="home-imgHover">
-            
-        </div>
--->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-name">Jason Q. Qin</span>
+        <span class="brand-meta">Columbia · Computer Science</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <!--Inspired by: Zach Goodson, Github: Quantum-Studios-->
-    <script>
-        const letters = "abcdefghijklmnopqrstuvwxyz";
-        let interval = null;
-        let revertInterval = null;
-    
-        document.getElementById("text").onmouseover = event => {
-            let iteration = 0;
-            const originalText = "Hover here!";
-            
-            clearInterval(interval);
-            clearInterval(revertInterval); // Clear any existing revert interval
-    
-            interval = setInterval(() => {
-                event.target.innerText = event.target.innerText
-                    .split("")
-                    .map((letter, index) => {
-                        if (index < iteration || !letters.includes(originalText[index].toLowerCase())) {
-                            return originalText[index];
-                        }
-                        return letters[Math.floor(Math.random() * 26)];
-                    })
-                    .join("");
-    
-                if (iteration >= originalText.length) {
-                    clearInterval(interval);
-                }
-    
-                iteration += originalText.length / 30; // Control speed so it ends in 1s
-            }, 30);
-    
-            // Start reverting each letter one by one after the effect ends
-            setTimeout(() => {
-                clearInterval(interval);
-                let revertIteration = 0;
-    
-                revertInterval = setInterval(() => {
-                    event.target.innerText = event.target.innerText
-                        .split("")
-                        .map((letter, index) => {
-                            if (index < revertIteration || !letters.includes(originalText[index].toLowerCase())) {
-                                return originalText[index];
-                            }
-                            return event.target.innerText[index];
-                        })
-                        .join("");
-    
-                    if (revertIteration >= originalText.length) {
-                        clearInterval(revertInterval);
-                    }
-    
-                    revertIteration++;
-                }, 100); // Adjust the speed of reverting letters here
-            }, 1000); // 1 second timeout
-        }
-    
-        document.getElementById("text").onmouseout = function() {
-            clearInterval(interval);
-            clearInterval(revertInterval);
-            event.target.innerText = "Hover here!";
-        }
-    </script>
-    
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="section-inner hero-grid">
+        <div>
+          <p class="kicker">New York, NY · Class of 2027</p>
+          <h1>Jason Q. Qin</h1>
+          <p class="hero-role">Machine learning systems, research, and software.</p>
+          <p class="hero-copy">
+            I study Computer Science at Columbia University, with minors in Statistics and Economics.
+            My work sits between production ML systems and research: large-scale telemetry, federated learning,
+            privacy, and the software that makes those models usable.
+          </p>
+          <ul class="meta-row">
+            <li>GPA 3.96 / 4.0</li>
+            <li>Egleston Scholar</li>
+            <li>Dean’s List</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="assets/Jason_Qin_CV.pdf">Download CV</a>
+            <a class="btn" href="mailto:jq2394@columbia.edu">Email</a>
+            <a class="btn" href="https://github.com/jaysonedu" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/jasonqinedu/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <figure class="portrait-frame">
+          <img src="assets/portrait.jpg" alt="Portrait of Jason Q. Qin" width="560" height="700">
+          <figcaption class="portrait-caption">Jason Q. Qin</figcaption>
+        </figure>
+      </div>
+    </section>
 
-</section>
+    <section class="section" id="about">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>About</h2>
+          <span class="section-index">01</span>
+        </div>
+        <div class="two-col">
+          <div>
+            <p class="lede">
+              I am an <a href="https://www.engineering.columbia.edu/academics/programs/undergraduate/egleston-scholars/class-2027/jason-qin">Egleston Scholar</a>,
+              recognized among the top 1% of Columbia Engineering undergraduates. I have taught Artificial Intelligence,
+              Probability Theory, Linear Regression, Stochastic Processes, and Statistical Inference.
+            </p>
+            <p class="lede">
+              Before Columbia I graduated from the Illinois Mathematics and Science Academy. Outside of research and engineering,
+              I play cello and piano, referee soccer, and co-founded free math and computer science programs for students with limited resources.
+            </p>
+          </div>
+          <div class="entry">
+            <p class="entry-meta">Education</p>
+            <h3>Columbia University</h3>
+            <p class="entry-role">B.S. Computer Science · Minors in Statistics and Economics</p>
+            <p class="entry-meta">September 2023 – May 2027</p>
+            <ul>
+              <li>Egleston Scholar, Columbia Engineering</li>
+              <li>Teaching Assistant for AI, probability, regression, stochastic processes, and statistical inference</li>
+            </ul>
+            <p class="entry-role spaced">Illinois Mathematics and Science Academy</p>
+            <p class="entry-meta">High School Diploma · August 2020 – May 2023</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-    // Function to toggle theme and save the preference
-    function toggleTheme() {
-        var element = document.body;
-        element.classList.toggle("dark-mode");
+    <section class="section" id="experience">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <span class="section-index">02</span>
+        </div>
+        <ol class="timeline">
+          <li class="entry">
+            <div class="entry-top">
+              <h3>Google</h3>
+              <span class="entry-meta">San Francisco, CA</span>
+            </div>
+            <p class="entry-role">Software Engineer Intern · Google Cloud Platforms</p>
+            <p class="entry-meta">May 2026 – August 2026</p>
+            <ul>
+              <li>First author of a Google peer-reviewed internal research paper.</li>
+              <li>Built an automated production monitoring engine for Google Cloud Serverless incidents using LASSO regression, Shannon entropy, and ML models including autoencoders, transformers, random forests, and deep neural networks, with SHAP explainability.</li>
+              <li>Designed a distributed prediction pipeline that processed 10+ PB of high-frequency telemetry across 1,000+ features to forecast production latency.</li>
+              <li>Reduced data ingestion processing time by 100x through distributed sharding, parallel processing, and memory-sensitive dataset merges.</li>
+            </ul>
+          </li>
+          <li class="entry">
+            <div class="entry-top">
+              <h3>American Express</h3>
+              <span class="entry-meta">New York, NY</span>
+            </div>
+            <p class="entry-role">Software Engineer Intern · Machine Learning Research &amp; Development</p>
+            <p class="entry-meta">June 2025 – August 2025</p>
+            <ul>
+              <li>Co-author of an arXiv preprint on Byzantine-resilient federated learning.</li>
+              <li>Researched unsupervised clustering with K-Means and DBSCAN for merchant transaction fraud risk analysis.</li>
+              <li>Benchmarked QUBO-based simulated annealing for Byzantine client detection in distributed ML systems.</li>
+              <li>Collaborated with clients and corporate strategy to integrate generative AI and agentic systems into production.</li>
+            </ul>
+          </li>
+          <li class="entry">
+            <div class="entry-top">
+              <h3>Oak Ridge National Laboratory</h3>
+              <span class="entry-meta">Oak Ridge, TN</span>
+            </div>
+            <p class="entry-role">Machine Learning Research Intern · Computer Science and Mathematics Division</p>
+            <p class="entry-meta">August 2024 – May 2025</p>
+            <ul>
+              <li>Researched privacy-preserving defenses for federated learning and deep neural networks.</li>
+              <li>Benchmarked differential privacy mechanisms and statistical noise injection under gradient inversion attacks.</li>
+              <li>Refactored ML training pipelines for distributed execution on CUDA and HPC clusters.</li>
+            </ul>
+          </li>
+          <li class="entry">
+            <div class="entry-top">
+              <h3>Columbia University · Computer Science</h3>
+              <span class="entry-meta">New York, NY</span>
+            </div>
+            <p class="entry-role">Undergraduate Research Assistant · Computer Graphics and User Interfaces Lab</p>
+            <p class="entry-meta">January 2024 – August 2024</p>
+            <ul>
+              <li>Researched dynamic user interfaces based on user intent for general-purpose augmented reality AI.</li>
+              <li>Trained feature learning models with a Python CSV pipeline and optimized 3D feature extraction and environment mapping.</li>
+            </ul>
+          </li>
+          <li class="entry">
+            <div class="entry-top">
+              <h3>Northwestern University · Computer Science</h3>
+              <span class="entry-meta">Evanston, IL</span>
+            </div>
+            <p class="entry-role">Student Researcher · Computational Photography Laboratory</p>
+            <p class="entry-meta">October 2021 – October 2022</p>
+            <ul>
+              <li>Researched three-dimensional computational imaging and computer vision for skin texture analysis.</li>
+              <li>Tested intrinsic, geometric, and radiometric calibration tools and supported Linux camera environments.</li>
+            </ul>
+          </li>
+          <li class="entry">
+            <div class="entry-top">
+              <h3>Stony Brook University</h3>
+              <span class="entry-meta">Stony Brook, NY</span>
+            </div>
+            <p class="entry-role">Student Researcher</p>
+            <p class="entry-meta">September 2019 – August 2021</p>
+            <ul>
+              <li>Researched image-based computational fractal dimension analysis for breast cancer detection.</li>
+              <li>Used statistical analysis and the box-counting method in Python and ImageJ.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-        // Save the preference in localStorage
-        if (element.classList.contains("dark-mode")) {
-            localStorage.setItem("theme", "dark");
-        } else {
-            localStorage.setItem("theme", "light");
-        }
-    }
+    <section class="section" id="research">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Research</h2>
+          <span class="section-index">03</span>
+        </div>
+        <ol class="pub-list">
+          <li>
+            <strong>J. Qin, W. Patterson, I. Lundgren, and C. Valladares.</strong>
+            Google internal research paper on large-scale feature reduction and explainable deep learning for GCP Serverless, 2026.
+            Peer-reviewed full-length publication.
+          </li>
+          <li>
+            <strong>A. Ferenczi, S. Samanta, D. Wang, and J. Q. Qin.</strong>
+            “Byzantine-resilient federated learning via QUBO-based client selection on quantum annealers.”
+            <a href="https://arxiv.org/abs/2605.16438">arXiv:2605.16438</a>, 2026.
+          </li>
+          <li>
+            <strong>J. Qin and X. Qian.</strong>
+            “Computing fractal dimension for digital pathology cancer cells detection.”
+            Proceedings of the 2023 Joint Mathematics Meetings, American Mathematical Society, 2023.
+          </li>
+          <li>
+            <strong>J. Qin, L. Puckett, and X. Qian.</strong>
+            “Image based fractal analysis for detection of cancer cells.”
+            IEEE International Conference on Bioinformatics and Biomedicine, 2020, pp. 1482–1486.
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    // On page load, check the saved theme and apply it
-    window.onload = function() {
-        var savedTheme = localStorage.getItem("theme");
-        if (savedTheme && savedTheme === "dark") {
-            document.body.classList.add("dark-mode");
-        }
-    };
-</script>
+    <section class="section" id="projects">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <span class="section-index">04</span>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Firefly</h3>
+              <span class="project-meta">Systems · ML</span>
+            </div>
+            <p class="project-kind">Distributed training observatory</p>
+            <p>C++ collective simulator, optional CUDA backend, PyTorch DDP telemetry, and a dashboard for communication, memory, and training-step timing.</p>
+            <div class="chip-row">
+              <span class="chip">C++20</span>
+              <span class="chip">PyTorch</span>
+              <span class="chip">CUDA</span>
+            </div>
+            <p><a href="https://github.com/jaysonedu/firefly">github.com/jaysonedu/firefly</a></p>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>citewell</h3>
+              <span class="project-meta">RAG</span>
+            </div>
+            <p class="project-kind">Hybrid retrieval with citations</p>
+            <p>Local question answering that chunks a handbook corpus, retrieves with BM25 and dense vectors, and returns answers tied to source passages.</p>
+            <div class="chip-row">
+              <span class="chip">Python</span>
+              <span class="chip">BM25</span>
+              <span class="chip">FastAPI</span>
+            </div>
+            <p><a href="https://github.com/jaysonedu/citewell">github.com/jaysonedu/citewell</a></p>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>twolane</h3>
+              <span class="project-meta">Ranking</span>
+            </div>
+            <p class="project-kind">Two-tower recommender</p>
+            <p>Candidate retrieval, second-stage ranking, and online serving for a recommender with offline Recall@k and NDCG@k evaluation.</p>
+            <div class="chip-row">
+              <span class="chip">PyTorch</span>
+              <span class="chip">Retrieval</span>
+              <span class="chip">FastAPI</span>
+            </div>
+            <p><a href="https://github.com/jaysonedu/twolane">github.com/jaysonedu/twolane</a></p>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>kiln</h3>
+              <span class="project-meta">LLM</span>
+            </div>
+            <p class="project-kind">LoRA fine-tune, evaluate, and serve</p>
+            <p>Instruction data pipeline, parameter-efficient fine-tuning of a small open model, base-versus-adapter evaluation, and a serving API.</p>
+            <div class="chip-row">
+              <span class="chip">PEFT</span>
+              <span class="chip">Transformers</span>
+              <span class="chip">FastAPI</span>
+            </div>
+            <p><a href="https://github.com/jaysonedu/kiln">github.com/jaysonedu/kiln</a></p>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>MicroGPT</h3>
+              <span class="project-meta">Models</span>
+            </div>
+            <p class="project-kind">GPT-2 replication in PyTorch</p>
+            <p>Replicated GPT-2 and trained a 10 million parameter Transformer language model.</p>
+            <div class="chip-row">
+              <span class="chip">PyTorch</span>
+              <span class="chip">Transformers</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Variational Quantum Eigensolver</h3>
+              <span class="project-meta">Quantum</span>
+            </div>
+            <p class="project-kind">MIT Lincoln Laboratory · Beaver Works Summer Institute</p>
+            <p>Best Video Award for a gradient-descent VQE implementation, with C# .NET tests and a hybrid quantum optimizer deployed to cloud computing.</p>
+            <div class="chip-row">
+              <span class="chip">Qiskit</span>
+              <span class="chip">C#</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Conversation learning startup</h3>
+              <span class="project-meta">Backend</span>
+            </div>
+            <p class="project-kind">Co-founder · Backend Software Engineer</p>
+            <p>Voice AI practice platform using ElevenLabs and Hume AI, with PostgreSQL and REST APIs for concurrent sessions and scalable storage.</p>
+            <div class="chip-row">
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">REST</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Education transportation startup</h3>
+              <span class="project-meta">Backend</span>
+            </div>
+            <p class="project-kind">Backend Software Engineer</p>
+            <p>High-performance microservices on AWS, plus an LLM and computer vision pipeline that converts handwritten PDFs into clean CSV datasets.</p>
+            <div class="chip-row">
+              <span class="chip">AWS</span>
+              <span class="chip">CV</span>
+              <span class="chip">LLM</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <!-- Include jQuery, Popper.js, and Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <section class="section" id="skills">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <span class="section-index">05</span>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-block">
+            <h3>Languages</h3>
+            <div class="chip-row">
+              <span class="chip">Python</span>
+              <span class="chip">Java</span>
+              <span class="chip">C/C++</span>
+              <span class="chip">C#</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Go</span>
+              <span class="chip">SQL</span>
+              <span class="chip">R</span>
+              <span class="chip">Bash</span>
+              <span class="chip">MATLAB</span>
+              <span class="chip">Qiskit</span>
+            </div>
+          </article>
+          <article class="skill-block">
+            <h3>Machine learning</h3>
+            <div class="chip-row">
+              <span class="chip">PyTorch</span>
+              <span class="chip">TensorFlow</span>
+              <span class="chip">JAX</span>
+              <span class="chip">HuggingFace</span>
+              <span class="chip">scikit-learn</span>
+              <span class="chip">OpenCV</span>
+              <span class="chip">Pandas</span>
+              <span class="chip">NumPy</span>
+            </div>
+          </article>
+          <article class="skill-block">
+            <h3>Frameworks and tools</h3>
+            <div class="chip-row">
+              <span class="chip">React</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Flask</span>
+              <span class="chip">Django</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Kubernetes</span>
+              <span class="chip">Git</span>
+            </div>
+          </article>
+          <article class="skill-block">
+            <h3>Cloud and infrastructure</h3>
+            <div class="chip-row">
+              <span class="chip">AWS</span>
+              <span class="chip">GCP</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">Linux</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="honors">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Honors and leadership</h2>
+          <span class="section-index">06</span>
+        </div>
+        <div class="two-col">
+          <ul class="honor-list">
+            <li><strong>Egleston Scholar</strong>, Columbia University, 2023–present</li>
+            <li><strong>Dean’s List</strong>, all semesters, Columbia University</li>
+            <li><strong>SCUDEM</strong> Differential Equations Modeling Challenge, Outstanding, 2025</li>
+            <li><strong>Federal Reserve Challenge</strong>, Columbia University representative, 2025</li>
+            <li><strong>Almaworks Fellowship</strong> Startup Accelerator, 2024</li>
+            <li><strong>U.S. Presidential Scholars</strong> Semifinalist, 2023</li>
+            <li><strong>National Merit Scholar</strong>, 2023</li>
+            <li>AMC 12 Honor Roll, AIME qualifier, ARML national representative, MathCON bronze, 2021–2023</li>
+          </ul>
+          <ul class="plain-list">
+            <li>Application Development Initiative at Columbia</li>
+            <li>Columbia Organization of Rising Entrepreneurs · Almaworks Fellowship</li>
+            <li>Columbia Quiz Bowl · board officer and national competition winner</li>
+            <li>IMSA STEM outreach · board director and curriculum chair</li>
+            <li>National Community Service Award, United Nations Association-USA, 2021 and 2022</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <span class="section-index">07</span>
+        </div>
+        <div class="contact-panel">
+          <p>
+            I am interested in machine learning engineering, research, and systems roles.
+            The fastest way to reach me is email.
+          </p>
+          <ul class="meta-row">
+            <li>New York, NY</li>
+            <li><a href="mailto:jq2394@columbia.edu">jq2394@columbia.edu</a></li>
+          </ul>
+          <div class="contact-actions">
+            <a class="btn btn-solid" href="mailto:jq2394@columbia.edu">Write to me</a>
+            <a class="btn" href="assets/Jason_Qin_CV.pdf">CV PDF</a>
+            <a class="btn" href="https://github.com/jaysonedu" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/jasonqinedu/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Jason Q. Qin</span>
+      <span>Chalkboard edition · <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
