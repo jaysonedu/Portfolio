@@ -1,7 +1,6 @@
+.DS_Store
+Thumbs.db
+.wrangler/
+node_modules/
 .env
-
-/[Vv]env/
-
-__pycache__
-
-/[Uu]ploads/
+.env.*
