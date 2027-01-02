@@ -1,3 +1,8 @@
 name = "jason-qin-portfolio"
 compatibility_date = "2026-12-30"
 pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "8d27fb6c5a55444491b3c3c82e99043c"
+preview_id = "8d27fb6c5a55444491b3c3c82e99043c"
