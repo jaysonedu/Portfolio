@@ -31,6 +31,8 @@ Then open [http://127.0.0.1:8788](http://127.0.0.1:8788), choose **Admin**, and 
 4. Add the Pages secrets `ADMIN_PASSWORD` and `SESSION_SECRET`.
 5. Add a custom domain in the Pages project.
 
+If you deploy with Wrangler, upload only the public site files so `.dev.vars` stays local.
+
 GitHub Pages can still host the static page, but editing and saving need the Cloudflare Pages Functions and KV binding.
 
 See [docs/cloudflare.md](docs/cloudflare.md) for DNS notes and the admin setup.

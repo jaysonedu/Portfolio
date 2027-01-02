@@ -19,6 +19,8 @@ Cloudflare Pages can host this site, attach a domain you already manage in Cloud
    - `SESSION_SECRET`: a long random string used to keep the admin session signed
 5. Redeploy the Pages project.
 
+If you deploy with Wrangler, upload only the public site files. `wrangler pages deploy .` also publishes `.dev.vars`.
+
 After that, open the live page, choose **Admin**, sign in, edit the text, and save. Visitors then see the saved text.
 
 GitHub Pages can still show the static HTML, but it cannot run the admin login or save edits.
